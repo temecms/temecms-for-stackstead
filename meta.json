@@ -1,11 +1,11 @@
 {
     "id": "teme",
     "name": "TemeCMS for Stackstead",
-    "version": "1.2.27",
+    "version": "1.2.28",
     "teme": {
-        "version": "2.7.1",
+        "version": "2.8.0",
         "image": "ghcr.io/temecms/teme",
-        "digest": "sha256:ddfec5271e5389b8ee60e3f93be9e16c8991aa988732ce19836eb3aba5347c6c"
+        "digest": "sha256:3b87bdc10f38d63a5a414779c700d4efeb929f820bc6b8dceecb5a2d765ab4f3"
     },
     "compose": "compose.yml"
 }
