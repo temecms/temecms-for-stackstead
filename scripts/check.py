@@ -217,6 +217,9 @@ def check_compose(meta: dict) -> None:
             problem(f"{name}'s limits must be {cpus} CPUs and {memory}.")
         block = service.get("x-stackstead", {})
         wanted = {**GROUP, **({"one-copy-at-a-time": True} if name in ONE_COPY else {})}
+        if name == "updater":
+            # Stackstead makes the deploy token for this part alone, and gives it in this variable.
+            wanted["self-update"] = "TEME_STACKSTEAD_TOKEN"
         if block != wanted:
             problem(f"{name}'s x-stackstead must be {wanted}.")
 

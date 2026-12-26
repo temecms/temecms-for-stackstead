@@ -1,7 +1,7 @@
 {
     "id": "teme",
     "name": "TemeCMS for Stackstead",
-    "version": "1.2.72",
+    "version": "1.2.73",
     "teme": {
         "version": "4.9.10",
         "image": "ghcr.io/temecms/teme",

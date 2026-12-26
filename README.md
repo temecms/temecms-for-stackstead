@@ -79,9 +79,13 @@ Once it is added, change these, then deploy again:
 
 Open the first deployment's log: the release step's output ends with the setup page's address and a setup code. Open the address, enter the code, and fill in the form. You are signed in as the site's administrator, and the site opens to readers.
 
-### 8. Switch on the Update button
+### 8. The Update button
 
-The updater needs a **deploy token**: a key that lets it deploy the site's own deploy group, `teme`, and nothing else (no settings, no logs, no other app).
+On Stackstead 3.3.1 or later there is nothing to do. The file says the `updater` part updates the site, so Stackstead gives it a **deploy token** of its own: a key that lets it deploy this site and nothing else (no settings, no logs, no other app). Nobody copies it, and it keeps working when people leave.
+
+**A site added before this** switches it on once: open the app's **Settings**, **New versions**, choose `updater` on **This app may update itself**, and deploy. If you set `TEME_STACKSTEAD_TOKEN` on the `updater` part yourself, remove it, since your own value is used first. Then revoke the old token under **Your tokens**.
+
+**On an older Stackstead**, make the token by hand:
 
 1. In Stackstead, open **Settings, API tokens**, and choose **New token**.
 2. Under **Kind**, choose **Deploy**. Name it after the site, for example `teme updater`. Under **What it may deploy**, choose the group: `Group: web, worker, worker-long, scheduler, installer, updater (your app / production)`. Choose when it **Expires** (**Never**, or a number of days), then **Create token**.
@@ -90,7 +94,7 @@ The updater needs a **deploy token**: a key that lets it deploy the site's own d
 
 Settings › Updates says when the panel's address can't be reached, or when the token is wrong or isn't a deploy token for the group. Instead of pasting it in the admin, you can set it as `TEME_STACKSTEAD_TOKEN`, marked **Secret**, on the **`updater` part's own Variables**; a token set there wins over the pasted one. Never set it as a Shared variable: the other parts set it empty, so it would reach no one, and it belongs to the updater alone.
 
-A deploy token stops working if the person who made it leaves the workspace or becomes a viewer. Make a new one then, and paste it again.
+A token made by hand stops working if the person who made it leaves the workspace or becomes a viewer. Make a new one then, and paste it again.
 
 ## Your own domain
 
@@ -104,7 +108,7 @@ Teme makes every address from its own address, so nothing in your content change
 
 Teme's admin shows new releases under **Tools › Updates**, and a banner says when one is out. Read the release notes first: if a release needs maintenance mode, they say so (step 3 below).
 
-**From the admin.** With the deploy token saved (install step 7), choose **Tools › Updates › Update to …**. Teme asks for your password again, records the request, and emails every administrator. Within a minute the updater asks Stackstead to deploy the new release's tag to the deploy group, and Tools › Updates shows each step as Stackstead takes it: the release step (which backs up when it must, and migrates) while the old release keeps serving, then the six parts on the new release. If the new release isn't healthy, the updater deploys the old release's tag again, and the page says so. The deployment also shows in `web`'s **Deployments** in Stackstead, as started by the token.
+**From the admin.** With the Update button ready (install step 8), choose **Tools › Updates › Update to …**. Teme asks for your password again, records the request, and emails every administrator. Within a minute the updater asks Stackstead to deploy the new release's tag to the deploy group, and Tools › Updates shows each step as Stackstead takes it: the release step (which backs up when it must, and migrates) while the old release keeps serving, then the six parts on the new release. If the new release isn't healthy, the updater deploys the old release's tag again, and the page says so. The deployment also shows in `web`'s **Deployments** in Stackstead, as started by the token.
 
 **By hand, to choose a version yourself.** Open `web`'s menu, **Deploy a tag**, and type the release, for example `1.13.1` (no `v`). The deploy group deploys together, the same way. Use it to move to a release the admin doesn't offer, or when the Update button can't run.
 
