@@ -113,6 +113,10 @@ class CheckTest(unittest.TestCase):
         self.change("            one-copy-at-a-time: true\n", "")
         self.assertProblem("scheduler's x-stackstead")
 
+    def test_an_updater_that_doesnt_update_the_site_fails(self) -> None:
+        self.change("            self-update: TEME_STACKSTEAD_TOKEN\n", "")
+        self.assertProblem("updater's x-stackstead")
+
     def test_a_published_port_fails(self) -> None:
         self.change("        expose:\n            - '8080'\n", "        ports:\n            - '8080:8080'\n")
         self.assertProblem("must publish no port")

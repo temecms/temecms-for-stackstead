@@ -2,6 +2,13 @@
 
 The installer has its own version. A change of Teme release is a new patch version that says which release it installs; a change to the installer itself is its own patch version (the middle number only for a real batch of new features). A change to the documentation alone needs no version. Each entry says whether the Compose file changed. A site keeps the release it was deployed with until you deploy a new tag.
 
+## 1.2.73 — 2026-12-26
+
+### Changed (the Compose file changed)
+
+- The Update button works with nothing to paste. The file says the `updater` part updates the site, so Stackstead 3.3.1 and later gives it a deploy token for this site only. An older Stackstead says it does not know `self-update` and leaves it out; make the token by hand there, as before.
+- A site already installed keeps the token it has. To switch, choose `updater` on **This app may update itself** in the app's **Settings**, and deploy.
+
 ## 1.2.72 — 2026-12-26
 
 - Installs Teme 4.9.10.

@@ -7,7 +7,8 @@
 # deploy. The updater's TEME_STACKSTEAD_URL is Stackstead's
 # STACKSTEAD_PANEL_URL: the panel's own address, which Stackstead 1.12.3 and
 # later gives every app part, so Add an app asks for no variable at all.
-# The updater's deploy token is never written here: paste it in Teme's
+# The updater's deploy token is never written here: Stackstead 3.3.1 and later
+# makes it and gives it to the updater alone (self-update). On an older one, paste it in Teme's
 # Settings › Updates, or set TEME_STACKSTEAD_TOKEN on the updater part alone.
 # Stackstead makes APP_KEY when it imports the file, and every part signs in
 # to database with a login of its own that owns Teme's tables.
@@ -253,6 +254,7 @@ services:
         x-stackstead:
             <<: *teme-group
             one-copy-at-a-time: true
+            self-update: TEME_STACKSTEAD_TOKEN
 
     # Offered as a PostgreSQL 18 that Stackstead runs: choose Managed database.
     database:
