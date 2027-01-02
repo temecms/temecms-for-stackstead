@@ -69,7 +69,7 @@ x-teme-group: &teme-group
 
 services:
     web:
-        image: ghcr.io/temecms/teme:5.0.0@sha256:513e3b8e8978b985cfca7365e8a4a11af589b0aaafa982973b1e5da2cba121da
+        image: ghcr.io/temecms/teme:5.0.1@sha256:307fa96347ff908ba82af183c8b5c64bdf82a1d03ce56eae059e4f607f1fc673
         environment:
             <<: *teme-environment
             # Empty, so Teme works out web's PHP workers from its memory: 4 at
@@ -103,7 +103,7 @@ services:
     # unset, one for each 512 MB of the limit, so one here). A worker restarts
     # itself between jobs once PHP holds 192 MB, before the limit is reached.
     worker:
-        image: ghcr.io/temecms/teme:5.0.0@sha256:513e3b8e8978b985cfca7365e8a4a11af589b0aaafa982973b1e5da2cba121da
+        image: ghcr.io/temecms/teme:5.0.1@sha256:307fa96347ff908ba82af183c8b5c64bdf82a1d03ce56eae059e4f607f1fc673
         command:
             [
                 '/usr/local/lib/teme/queue-workers',
@@ -132,7 +132,7 @@ services:
     # it, long jobs wait for ever. It makes a photo's sizes, about 320 MB for a
     # 24-megapixel photo, and restarts itself between jobs past 384 MB.
     worker-long:
-        image: ghcr.io/temecms/teme:5.0.0@sha256:513e3b8e8978b985cfca7365e8a4a11af589b0aaafa982973b1e5da2cba121da
+        image: ghcr.io/temecms/teme:5.0.1@sha256:307fa96347ff908ba82af183c8b5c64bdf82a1d03ce56eae059e4f607f1fc673
         command:
             [
                 'php',
@@ -163,7 +163,7 @@ services:
     # backup runs pg_dump and restic here: about 430 MB at most, file cache
     # aside, for a site of 880 MB of media.
     scheduler:
-        image: ghcr.io/temecms/teme:5.0.0@sha256:513e3b8e8978b985cfca7365e8a4a11af589b0aaafa982973b1e5da2cba121da
+        image: ghcr.io/temecms/teme:5.0.1@sha256:307fa96347ff908ba82af183c8b5c64bdf82a1d03ce56eae059e4f607f1fc673
         command: ['php', 'artisan', 'schedule:work']
         environment: *teme-environment
         volumes: *teme-volumes
@@ -188,7 +188,7 @@ services:
     # the mail password and the GitHub token out of it, even when they are
     # Shared variables; Composer, which it runs, gets none of the site's.
     installer:
-        image: ghcr.io/temecms/teme:5.0.0@sha256:513e3b8e8978b985cfca7365e8a4a11af589b0aaafa982973b1e5da2cba121da
+        image: ghcr.io/temecms/teme:5.0.1@sha256:307fa96347ff908ba82af183c8b5c64bdf82a1d03ce56eae059e4f607f1fc673
         user: '9990:9990'
         entrypoint: ['php', 'artisan', 'teme:installer']
         environment:
@@ -230,7 +230,7 @@ services:
     # password out of it. Its health check is off, so a crashed updater never
     # makes Stackstead replace a site that works.
     updater:
-        image: ghcr.io/temecms/teme:5.0.0@sha256:513e3b8e8978b985cfca7365e8a4a11af589b0aaafa982973b1e5da2cba121da
+        image: ghcr.io/temecms/teme:5.0.1@sha256:307fa96347ff908ba82af183c8b5c64bdf82a1d03ce56eae059e4f607f1fc673
         command: ['php', 'artisan', 'teme:updater']
         environment:
             APP_URL: ${PUBLIC_URL}
